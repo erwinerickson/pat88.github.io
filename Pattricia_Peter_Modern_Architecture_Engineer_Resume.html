@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pattricia Peter | Assistant Engineer</title>
+<style>
+  :root{
+    --ink:#1d2528;
+    --muted:#687276;
+    --paper:#f4f1eb;
+    --panel:#ffffff;
+    --line:#c9c5bc;
+    --accent:#b47a3c;
+    --accent-dark:#7f5427;
+    --blueprint:#dfe7e8;
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:Inter, "Segoe UI", Arial, sans-serif;
+    color:var(--ink);
+    background:
+      linear-gradient(rgba(29,37,40,.035) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(29,37,40,.035) 1px,transparent 1px),
+      var(--paper);
+    background-size:32px 32px;
+    line-height:1.55;
+  }
+
+  a{color:inherit;text-decoration:none}
+  .page{
+    width:min(1180px,94vw);
+    margin:36px auto;
+    background:var(--panel);
+    box-shadow:0 20px 70px rgba(29,37,40,.12);
+    border:1px solid rgba(29,37,40,.08);
+  }
+
+  .top-rule{
+    height:7px;
+    background:var(--ink);
+    position:relative;
+  }
+  .top-rule:after{
+    content:"";
+    position:absolute;
+    right:8%;
+    top:0;
+    width:180px;
+    height:7px;
+    background:var(--accent);
+  }
+
+  header{
+    display:grid;
+    grid-template-columns:310px 1fr;
+    min-height:310px;
+    border-bottom:1px solid var(--line);
+  }
+
+  .identity{
+    background:var(--ink);
+    color:#fff;
+    padding:38px 32px;
+    position:relative;
+    overflow:hidden;
+  }
+  .identity:before{
+    content:"";
+    position:absolute;
+    width:180px;
+    height:180px;
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:50%;
+    right:-90px;
+    bottom:-75px;
+  }
+  .identity:after{
+    content:"";
+    position:absolute;
+    width:130px;
+    height:130px;
+    border:1px solid rgba(255,255,255,.10);
+    right:-60px;
+    bottom:-50px;
+    border-radius:50%;
+  }
+
+  .photo-wrap{
+    width:154px;
+    height:154px;
+    border:5px solid var(--accent);
+    padding:5px;
+    background:var(--ink);
+    margin-bottom:24px;
+  }
+  .photo{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    filter:saturate(.9) contrast(1.03);
+  }
+
+  .eyebrow{
+    font-size:11px;
+    letter-spacing:4px;
+    text-transform:uppercase;
+    color:#c9ced0;
+    margin-bottom:8px;
+  }
+  .identity h1{
+    font-size:33px;
+    line-height:1;
+    letter-spacing:1px;
+    margin:0 0 10px;
+    text-transform:uppercase;
+  }
+  .identity .role{
+    font-size:14px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:#e2b77e;
+  }
+
+  .hero{
+    padding:42px 48px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-grid{
+    position:absolute;
+    inset:0;
+    opacity:.35;
+    background:
+      linear-gradient(90deg,transparent 49.7%,var(--line) 50%,transparent 50.3%),
+      linear-gradient(transparent 49.7%,var(--line) 50%,transparent 50.3%);
+    background-size:70px 70px;
+    pointer-events:none;
+  }
+  .hero-content{position:relative;z-index:1}
+  .hero .label{
+    font-size:12px;
+    letter-spacing:4px;
+    color:var(--accent-dark);
+    text-transform:uppercase;
+    font-weight:700;
+  }
+  .hero h2{
+    font-family:Georgia,serif;
+    font-weight:500;
+    font-size:48px;
+    line-height:1.05;
+    margin:12px 0 20px;
+    max-width:700px;
+  }
+  .hero h2 span{color:var(--accent)}
+  .hero p{
+    max-width:700px;
+    color:var(--muted);
+    font-size:16px;
+    margin:0;
+  }
+
+  .main{
+    display:grid;
+    grid-template-columns:310px 1fr;
+  }
+
+  aside{
+    padding:34px 32px;
+    border-right:1px solid var(--line);
+    background:#faf9f6;
+  }
+
+  .section{
+    margin-bottom:34px;
+  }
+  .section:last-child{margin-bottom:0}
+
+  .section-title{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:0 0 18px;
+    font-size:12px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+  }
+  .section-title:before{
+    content:"";
+    width:28px;
+    height:2px;
+    background:var(--accent);
+  }
+
+  .contact-item{
+    display:grid;
+    grid-template-columns:30px 1fr;
+    gap:8px;
+    margin:12px 0;
+    font-size:13px;
+  }
+  .contact-icon{
+    width:25px;
+    height:25px;
+    border:1px solid var(--line);
+    display:grid;
+    place-items:center;
+    font-size:12px;
+    color:var(--accent-dark);
+  }
+
+  .edu{
+    padding:0 0 18px;
+    margin-bottom:18px;
+    border-bottom:1px solid #ddd9d0;
+  }
+  .edu:last-child{border-bottom:0;margin-bottom:0}
+  .edu h4{margin:0 0 4px;font-size:13px}
+  .edu .degree{font-weight:700;font-size:13px}
+  .edu .date{font-size:12px;color:var(--accent-dark);font-weight:700}
+  .edu ul,.skill-list{margin:8px 0 0;padding-left:17px}
+  .edu li,.skill-list li{font-size:12px;margin:5px 0;color:var(--muted)}
+
+  .skill-group{margin-bottom:15px}
+  .skill-group strong{
+    font-size:12px;
+    display:block;
+    font-style:italic;
+    margin-bottom:4px;
+  }
+
+  .content{
+    padding:38px 48px 50px;
+  }
+
+  .content-section{
+    margin-bottom:40px;
+  }
+
+  .content-heading{
+    display:flex;
+    align-items:end;
+    justify-content:space-between;
+    border-bottom:2px solid var(--ink);
+    padding-bottom:9px;
+    margin-bottom:25px;
+  }
+  .content-heading h3{
+    margin:0;
+    font-size:14px;
+    letter-spacing:4px;
+    text-transform:uppercase;
+  }
+  .content-heading .number{
+    color:var(--accent);
+    font-family:Georgia,serif;
+    font-size:25px;
+  }
+
+  .job{
+    position:relative;
+    padding-left:28px;
+    margin-bottom:31px;
+  }
+  .job:before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:7px;
+    width:9px;
+    height:9px;
+    background:var(--accent);
+  }
+  .job:after{
+    content:"";
+    position:absolute;
+    left:4px;
+    top:20px;
+    bottom:-31px;
+    width:1px;
+    background:var(--line);
+  }
+  .job:last-child:after{display:none}
+
+  .job-head{
+    display:flex;
+    justify-content:space-between;
+    gap:20px;
+    align-items:flex-start;
+  }
+  .company{
+    font-size:15px;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:.5px;
+  }
+  .location{font-size:12px;color:var(--muted);margin-top:2px}
+  .date{
+    white-space:nowrap;
+    font-size:12px;
+    font-weight:700;
+    color:var(--accent-dark);
+    border:1px solid #d7c1a5;
+    padding:5px 8px;
+  }
+  .position{
+    font-weight:700;
+    margin:7px 0 9px;
+    font-size:14px;
+  }
+  .job ul{margin:0;padding-left:18px}
+  .job li{margin:6px 0;font-size:13px;color:#4f595d}
+
+  .profile-box{
+    border-left:4px solid var(--accent);
+    padding:2px 0 2px 18px;
+    color:#4f595d;
+    font-size:14px;
+  }
+
+  .salary{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:10px 14px;
+    background:#f1ede5;
+    border:1px solid var(--line);
+    font-size:12px;
+    font-weight:700;
+    margin-top:4px;
+  }
+  .salary span{color:var(--accent-dark)}
+
+  footer{
+    border-top:1px solid var(--line);
+    padding:18px 32px;
+    display:flex;
+    justify-content:space-between;
+    gap:20px;
+    font-size:10px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:#7b8284;
+  }
+
+  @media(max-width:850px){
+    .page{width:100%;margin:0;box-shadow:none}
+    header,.main{grid-template-columns:1fr}
+    .identity{min-height:300px}
+    aside{border-right:0;border-bottom:1px solid var(--line)}
+    .hero{min-height:320px;padding:35px}
+    .hero h2{font-size:38px}
+    .content{padding:32px 28px 40px}
+  }
+
+  @media(max-width:560px){
+    .photo-wrap{width:125px;height:125px}
+    .identity{padding:28px}
+    .hero{padding:28px}
+    .hero h2{font-size:32px}
+    .job-head{display:block}
+    .date{display:inline-block;margin-top:8px}
+    footer{display:block}
+    footer div+div{margin-top:7px}
+  }
+
+  @media print{
+    body{background:#fff}
+    .page{width:100%;margin:0;box-shadow:none;border:0}
+    @page{size:A4;margin:8mm}
+  }
+</style>
+</head>
+
+<body>
+<div class="page">
+  <div class="top-rule"></div>
+
+  <header>
+    <section class="identity">
+      <div class="photo-wrap">
+        <img class="photo"
+             src="https://media.newyorker.com/photos/59095bb86552fa0be682d9d0/master/w_2560%2Cc_limit/Monkey-Selfie.jpg"
+             alt="Profile photo">
+      </div>
+      <div class="eyebrow">Engineering Portfolio</div>
+      <h1>Pattricia Peter</h1>
+      <div class="role">Assistant Engineer</div>
+    </section>
+
+    <section class="hero">
+      <div class="hero-grid"></div>
+      <div class="hero-content">
+        <div class="label">Civil Engineering · Design · Site Execution</div>
+        <h2>Engineering ideas into <span>buildable solutions.</span></h2>
+        <p>
+          Dedicated and responsible Assistant Engineer with over 11 years of experience
+          across engineering design, project execution and site supervision, with a
+          multidisciplinary background spanning design, manufacturing and construction.
+        </p>
+      </div>
+    </section>
+  </header>
+
+  <div class="main">
+    <aside>
+      <section class="section">
+        <h3 class="section-title">Contact</h3>
+        <div class="contact-item">
+          <div class="contact-icon">☎</div>
+          <div>+6019 459 1955</div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉</div>
+          <div>pattriciapeter88@gmail.com</div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">⌖</div>
+          <div>Kuching, Sarawak</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h3 class="section-title">Education</h3>
+
+        <div class="edu">
+          <h4>POLITEKNIK KUCHING SARAWAK</h4>
+          <div class="degree">Diploma in Civil Engineering</div>
+          <div class="date">2012</div>
+          <ul>
+            <li>Graduated with a CGPA of 2.69</li>
+            <li>Participated in the Sustainable Concrete Pontoon Competition</li>
+            <li>Completed Roof Truss Installer (Steel) – Level 1 certification</li>
+          </ul>
+        </div>
+
+        <div class="edu">
+          <h4>POLITEKNIK MUKAH SARAWAK</h4>
+          <div class="degree">Certificate in Civil Engineering</div>
+          <div class="date">2009–2011</div>
+          <ul>
+            <li>Graduated with a GPA of 2.99</li>
+            <li>Practical student at SALCRA, Kuching</li>
+            <li>Participated in AutoCAD 2008 Essential training</li>
+            <li>Active volunteer and indoor games activist</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section">
+        <h3 class="section-title">Technical Skills</h3>
+
+        <div class="skill-group">
+          <strong>Technical Tools</strong>
+          <ul class="skill-list">
+            <li>Microsoft Office — Word, Excel, PowerPoint</li>
+            <li>AutoCAD</li>
+            <li>FrameCAD (Quickseries)</li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <strong>Engineering &amp; Drafting</strong>
+          <ul class="skill-list">
+            <li>Interpret and add details to architectural plans</li>
+            <li>Work from rough sketches using building techniques knowledge</li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <strong>Workplace Strengths</strong>
+          <ul class="skill-list">
+            <li>Pleasant personality and strong interpersonal skills</li>
+            <li>Fast learner and adaptable</li>
+            <li>Flexible with working hours and changing conditions</li>
+            <li>Works effectively under minimal supervision</li>
+            <li>Experienced in high-rise building projects</li>
+            <li>Strong team collaboration</li>
+          </ul>
+        </div>
+      </section>
+    </aside>
+
+    <main class="content">
+      <section class="content-section">
+        <div class="content-heading">
+          <h3>Professional Summary</h3>
+          <div class="number">01</div>
+        </div>
+        <div class="profile-box">
+          I am a dedicated and responsible Assistant Engineer with over 11 years of
+          experience in engineering design, project execution, and site supervision
+          across multiple industries. My multidisciplinary background and strong work
+          ethic allow me to adapt to various roles and responsibilities efficiently.
+          I am also a collaborative team player who values communication and teamwork
+          to achieve project goals.
+        </div>
+      </section>
+
+      <section class="content-section">
+        <div class="content-heading">
+          <h3>Professional Experience</h3>
+          <div class="number">02</div>
+        </div>
+
+        <article class="job">
+          <div class="job-head">
+            <div>
+              <div class="company">ASTEEL (SARAWAK) SDN BHD</div>
+              <div class="location">Kuching &amp; Bintulu, Sarawak</div>
+            </div>
+            <div class="date">2025 – PRESENT</div>
+          </div>
+          <div class="position">Assistant Engineer · Design Engineer (2019–2022)</div>
+          <ul>
+            <li>Designed products using engineering and manufacturing techniques.</li>
+            <li>Interpreted rough sketches and specifications from engineers and architects.</li>
+            <li>Specified dimensions, materials and production procedures.</li>
+            <li>Created multiple design versions for management review.</li>
+            <li>Conducted site measurements, prepared quotations and material takeoffs.</li>
+            <li>Inspected site progress and regularly updated reports.</li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <div class="job-head">
+            <div>
+              <div class="company">LYK HONG &amp; SONS REALTY SDN BHD</div>
+              <div class="location">Bintulu, Sarawak</div>
+            </div>
+            <div class="date">2022 – 2024</div>
+          </div>
+          <div class="position">Project Engineer</div>
+          <ul>
+            <li>Prepared site reports and attended project meetings.</li>
+            <li>Monitored construction progress and conducted material inspections.</li>
+            <li>Managed on-site construction work and supervised contractors.</li>
+            <li>Ensured technical drawings were accurate and followed on-site.</li>
+            <li>Promoted workplace safety and enforced PPE compliance.</li>
+            <li>Collaborated with management for project alignment.</li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <div class="job-head">
+            <div>
+              <div class="company">SUPER GLORY INDUSTRIES SDN BHD</div>
+              <div class="location">Bintulu, Sarawak</div>
+            </div>
+            <div class="date">2014 – 2019</div>
+          </div>
+          <div class="position">Assistant Engineer</div>
+          <ul>
+            <li>Assisted in design work and product development.</li>
+            <li>Worked closely with production teams and engineering staff.</li>
+            <li>Prepared documentation and supported technical reporting.</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="content-section">
+        <div class="content-heading">
+          <h3>Career Focus</h3>
+          <div class="number">03</div>
+        </div>
+        <div class="profile-box">
+          Design coordination, architectural-plan detailing, technical drafting,
+          construction supervision, site inspection, material takeoff, project
+          reporting and multidisciplinary engineering support.
+        </div>
+
+        <div class="salary">
+          EXPECTED SALARY <span>RM 4,200</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <div>Pattricia Peter · Assistant Engineer</div>
+    <div>Civil Engineering · Sarawak</div>
+  </footer>
+</div>
+</body>
+</html>
